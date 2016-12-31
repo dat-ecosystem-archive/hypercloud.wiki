@@ -6,7 +6,7 @@
    - `township-auth-indexes`: indexes for `township-auth`. For basic auth, provides email->cred lookup
    - `township-token`: Stores invalidated tokens.
    - `settings`: Map of email => settings obj.
-     - `byusername`: Index of username => email.
+     - `indexes`: Index of username => email.
 
 ## Settings object
 
