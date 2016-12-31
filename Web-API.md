@@ -53,15 +53,13 @@ All fields are optional. If a field is omitted, no change is made.
 
 ### GET /v1/admin/users
 
-- Scope: `admin:users`
+Scope: `admin:users`
 
 ### GET /v1/admin/users/:id
 
-- Scope: `admin:users`
+Scope: `admin:users`
 
 ### POST /v1/admin/users/:id
-
-- Scope: `admin:users`
 
 Body:
 
@@ -73,10 +71,12 @@ All fields are optional. If a field is omitted, no change is made.
    - `username` - the user's name
    - `profileUrl` - url of the user's profile dat
 
+Scope: `admin:users`
+
 ### POST /v1/admin/users/:id/suspend
 
-- Scope: `admin:users`
+Scope: `admin:users`
 
 ### POST /v1/admin/users/:id/unsuspend
 
-- Scope: `admin:users`
+Scope: `admin:users`
