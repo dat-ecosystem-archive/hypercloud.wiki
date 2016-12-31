@@ -1,4 +1,4 @@
-Cloud APIs
+Main APIs
 
 ```
 GET / - front page
@@ -28,9 +28,9 @@ POST /v1/admin/users/:id/suspend - suspend a user account
 POST /v1/admin/users/:id/unsuspend - unsuspend a user account
 ```
 
-## Cloud APIs
+## Main APIs
 
-### /
+### / (home)
 
 Home page.
 
