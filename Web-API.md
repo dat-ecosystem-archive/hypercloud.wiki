@@ -38,7 +38,7 @@ Response (html): TODO
 
 ### GET /:username
 
-Lookup username -> profile.
+Lookup user profile.
 
 Response (json):
 
@@ -63,6 +63,20 @@ Response (json) when `?view=dats`:
 Response (html) when `?view=dats`: TODO
 
 ### GET /:username/:datname
+
+Lookup archive info.
+
+Response (json):
+
+```
+{
+  user: String, the owning user's name
+  dat: String, the name of the dat
+  url: String, the url of the dat
+}
+```
+
+Response (html): TODO
 
 ## User APIs
 
