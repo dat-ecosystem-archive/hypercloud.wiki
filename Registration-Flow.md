@@ -33,12 +33,9 @@ User POSTS `/v1/verify` with body:
 
 Server updates user record to indicate:
 
- - `profileUrl=null`
- - `scopes=[user]` (now allowed to access APIs)
- - `isEmailVerified=true`
- - `isProfileVerified=false`
- - `emailVerifyNonce=null`
- - `profileVerifyToken=null`
+profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+----------|------|---------------|-----------------|----------------|------------------
+null|user|true|false|null|null
 
 Sever generates session JWT and responds 200 with auth=token.
 
@@ -66,12 +63,9 @@ Server generates the `profileVerifyToken` (a non-expiring signed JWT) with the f
 
 Server updates user record to indicate:
 
- - `profileUrl=XXX`
- - `scopes=[user]`
- - `isEmailVerified=true`
- - `isProfileVerified=false`
- - `emailVerifyNonce=null`
- - `profileVerifyToken=XXX`
+profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+----------|------|---------------|-----------------|----------------|------------------
+XXX|user|true|false|null|XXX
 
 Server adds the profile dat to its swarm.
 
@@ -90,9 +84,6 @@ User GETS `/v1/account` periodically to watch for successful sync (indicated by 
 
 Server receives proof-file in the profile dat and updates user record to indicate:
 
- - `profileUrl=XXX`
- - `scopes=[user]`
- - `isEmailVerified=true`
- - `isProfileVerified=true`
- - `emailVerifyNonce=null`
- - `profileVerifyToken=null`
+profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+----------|------|---------------|-----------------|----------------|------------------
+XXX|user|true|true|null|null
