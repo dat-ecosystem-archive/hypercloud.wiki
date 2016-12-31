@@ -127,6 +127,8 @@ Response (json):
     email: String, the user's email address
     username: String, the chosen username
     profileUrl: String, the url of the profile dat
+    isEmailVerified: Boolean
+    isProfileDatVerified: Boolean
     scopes: Array of strings, what is this user's perms?
   }, ...]
 }
@@ -144,6 +146,8 @@ Response (json):
   username: String, the chosen username
   profileUrl: String, the url of the profile dat
   profile: Object, the profile.json of the user
+  isEmailVerified: Boolean
+  isProfileDatVerified: Boolean
   scopes: Array of strings, what is this user's perms?
 }
 ```
