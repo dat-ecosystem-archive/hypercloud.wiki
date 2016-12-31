@@ -15,6 +15,6 @@ Schema:
 ```
 {
   username: String, the chosen username,
-  dat: String, the url of the profile dat
+  profileUrl: String, the url of the profile dat
 }
 ```
