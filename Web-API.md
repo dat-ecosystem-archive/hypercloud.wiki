@@ -1,16 +1,24 @@
+Pages
+
 ```
 GET / - front page
 GET /:username - get a user's profile
 GET /:username/:datname - get info about a user's dat
+```
 
 User APIs
+
+```
 POST /v1/register
 POST /v1/login
 POST /v1/logout
 GET  /v1/account - get my info & settings
 POST /v1/account - update my settings
+```
 
 Admin APIs
+
+```
 POST /v1/admin/dats/add - add a dat to hypercloud
 POST /v1/admin/dats/remove - remove a dat from hypercloud
 GET  /v1/admin/users - query users
