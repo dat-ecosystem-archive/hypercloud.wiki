@@ -2,11 +2,26 @@
 
  - `main`
    - `township-access`: Stores the users' access scopes (rights)
-   - `township-auth`: Stores the authentication credentials. User/pass, etc.
-   - `township-auth-indexes`: indexes for `township-auth`. For basic auth, provides email->cred lookup
+   - `township-auth`: Map of `key => Auth object`.
+   - `township-auth-indexes`: Map of `email => Auth object`.
    - `township-token`: Stores invalidated tokens.
-   - `settings`: Map of id => settings obj.
-   - `indexes`: Index of username => id, email => id.
+   - `settings`: Map of `key => Settings object`.
+   - `indexes`: Index of `username => key`.
+
+## Auth object
+
+Schema:
+
+```
+{
+  key: String, uuid
+  basic: {
+    email: String
+    hash: String, hashed password
+    salt: String, salt used on hashed password
+  }
+}
+```
 
 ## Settings object
 
