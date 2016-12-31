@@ -5,7 +5,7 @@
    - `township-auth`: Map of `key => Auth object`.
    - `township-auth-indexes`: Map of `email => Auth object`.
    - `township-token`: Stores invalidated tokens.
-   - `settings`: Map of `key => Settings object`.
+   - `account`: Map of `key => Account object`.
      - `indexes`: Index of `username => key`, `profileUrl => key`.
 
 ## Auth object
@@ -23,7 +23,7 @@ Schema:
 }
 ```
 
-## Settings object
+## Account object
 
 Schema:
 
@@ -34,8 +34,9 @@ Schema:
   createdAt: Number, the timestamp of creation time
   
   isEmailVerified: Boolean
-  emailVerifyToken: String, the random verification token
+  emailVerifyNonce: String, the random verification nonce
 
   isProfileDatVerified: Boolean
+  profileVerifyToken: String, the profile verification token (stored so the user can refetch it)
 }
 ```
