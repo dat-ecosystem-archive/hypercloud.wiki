@@ -12,12 +12,9 @@ User POSTS to `/v1/register` with body:
 
 Server creates a new account for the user. A random 32-byte email-verification nonce is created. The user record indicates:
 
- - `profileUrl=null`
- - `scopes=[]` (no perms to access the APIs)
- - `isEmailVerified=false`
- - `isProfileVerified=false`
- - `emailVerifyNonce=XXX`
- - `profileVerifyToken=null`
+profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+----------|------|---------------|-----------------|----------------|------------------
+null|none|false|false|XXX|null
 
 Server sends an email to the user with the `emailVerifyNonce`. 
 
