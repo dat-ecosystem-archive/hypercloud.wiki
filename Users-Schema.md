@@ -34,6 +34,8 @@ Schema:
   createdAt: Number, the timestamp of creation time
   
   isEmailVerified: Boolean
+  emailVerifyToken: String, the random verification token
+
   isProfileDatVerified: Boolean
 }
 ```
