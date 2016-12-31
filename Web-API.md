@@ -28,6 +28,10 @@ POST /v1/admin/users/:id/suspend - suspend a user account
 POST /v1/admin/users/:id/unsuspend - unsuspend a user account
 ```
 
+### GET /v1/account
+
+Responds with the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object).
+
 ### POST /v1/account
 
 Updates the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object)
