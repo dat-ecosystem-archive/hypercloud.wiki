@@ -51,6 +51,14 @@ All fields are optional. If a field is omitted, no change is made.
 
 ## Admin APIs
 
+### GET /v1/admin/users
+
+- Scope: `admin:users`
+
+### GET /v1/admin/users/:id
+
+- Scope: `admin:users`
+
 ### POST /v1/admin/users/:id
 
 - Scope: `admin:users`
