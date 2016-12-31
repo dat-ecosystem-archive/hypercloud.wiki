@@ -53,9 +53,29 @@ All fields are optional. If a field is omitted, no change is made.
 
 ### GET /v1/admin/users
 
+Run queries against the users DB.
+
+Query params:
+
+ - `?sort=`. Values: `createdBy` `email`
+
 Scope: `admin:users`
 
 ### GET /v1/admin/users/:id
+
+Returns:
+
+```
+{
+  admin: {
+    scopes: Array of strings, what is this user's perms?
+  },
+  user: {
+    username: String, the chosen username,
+    profileUrl: String, the url of the profile dat
+  }
+}
+```
 
 Scope: `admin:users`
 
@@ -65,11 +85,17 @@ Body:
 
 All fields are optional. If a field is omitted, no change is made.
 
- - `admin`: object, admin settings
-   - `scopes` - array of strings, what is this user's perms?
- - `user`: object, user settings
-   - `username` - the user's name
-   - `profileUrl` - url of the user's profile dat
+```
+{
+  admin: {
+    scopes: Array of strings, what is this user's perms?
+  },
+  user: {
+    username: String, the chosen username,
+    profileUrl: String, the url of the profile dat
+  }
+}
+```
 
 Scope: `admin:users`
 
