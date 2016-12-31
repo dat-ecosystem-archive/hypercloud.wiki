@@ -44,7 +44,7 @@ Response (json):
 
 ```
 {
-  username: String, from user's settings object
+  username: String, from user's account object
   profileUrl: String, the url of the profile-dat
   profile: Object, the profile.json of the user
 }
@@ -82,7 +82,7 @@ Response (html): TODO
 
 ### GET /v1/account
 
-Responds with the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object).
+Responds with the authenticated user's [account object](https://github.com/joehand/hypercloud/wiki/Users-Schema#account-object).
 
 Response (json):
 
@@ -96,7 +96,7 @@ Response (json):
 
 ### POST /v1/account
 
-Updates the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object)
+Updates the authenticated user's [account object](https://github.com/joehand/hypercloud/wiki/Users-Schema#account-object)
 
 Body (json):
 
