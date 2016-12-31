@@ -10,6 +10,7 @@ User APIs
 
 ```
 POST /v1/register
+POST /v1/verify
 POST /v1/login
 POST /v1/logout
 GET  /v1/account - get my info & settings
