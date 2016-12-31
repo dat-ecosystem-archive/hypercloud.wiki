@@ -53,6 +53,8 @@ All fields are optional. If a field is omitted, no change is made.
 
 ### POST /v1/admin/users/:id
 
+- Scope: `admin:users`
+
 Body:
 
 All fields are optional. If a field is omitted, no change is made.
@@ -63,4 +65,10 @@ All fields are optional. If a field is omitted, no change is made.
    - `username` - the user's name
    - `profileUrl` - url of the user's profile dat
 
-Requires scope: `admin:users`
+### POST /v1/admin/users/:id/suspend
+
+- Scope: `admin:users`
+
+### POST /v1/admin/users/:id/unsuspend
+
+- Scope: `admin:users`
