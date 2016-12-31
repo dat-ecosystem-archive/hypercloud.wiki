@@ -80,25 +80,70 @@ Response (html): TODO
 
 ## User APIs
 
+### POST /v1/login
+
+Request body (json). All fields required:
+
+```
+{
+  email: String
+  password: String
+}
+```
+
+Generates a session JWT and provides it in response headers.
+
+### POST /v1/register
+
+[Step 1 of the register flow](https://github.com/joehand/hypercloud/wiki/Registration-Flow#step-1-register-post-v1register)
+
+Request body (json). All fields required:
+
+```
+{
+  email: String
+  username: String
+  password: String
+}
+```
+
+### POST /v1/verify
+
+[Step 2 of the register flow](https://github.com/joehand/hypercloud/wiki/Registration-Flow#step-2-verify-post-v1verify)
+
+Request body (json). All fields required:
+
+```
+{
+  email: String, email used to register
+  nonce: String, verification nonce
+}
+```
+
+Like `/v1/login`, generates a session JWT and provides it in response headers.
+
 ### GET /v1/account
 
 Responds with the authenticated user's [account object](https://github.com/joehand/hypercloud/wiki/Users-Schema#account-object).
 
-Response (json):
+Response body (json):
 
 ```
 {
   email: String, the user's email address
   username: String, the chosen username
   profileUrl: String, the url of the profile dat
+  profileVerifyToken: String, the profile verification token
 }
 ```
 
 ### POST /v1/account
 
+[Step 3 of the registration flow.](https://github.com/joehand/hypercloud/wiki/Registration-Flow#step-3-profile-post-v1account)
+
 Updates the authenticated user's [account object](https://github.com/joehand/hypercloud/wiki/Users-Schema#account-object)
 
-Body (json):
+Request body (json):
 
 All fields are optional. If a field is omitted, no change is made.
 
@@ -106,6 +151,15 @@ All fields are optional. If a field is omitted, no change is made.
 {
   username: String, the chosen username,
   profileUrl: String, the url of the profile dat
+}
+```
+
+Response body (json) if a new `profileUrl` is specified:
+
+```
+{
+  profileVerifyToken: String, the encoded token
+  hostname: String, the hostname of this service
 }
 ```
 
@@ -119,7 +173,7 @@ Query params:
 
  - `?sort=`. Values: `createdBy` `email`
 
-Response (json):
+Response body (json):
 
 ```
 {
@@ -138,7 +192,7 @@ Scope: `admin:users`
 
 ### GET /v1/admin/users/:id
 
-Response (json):
+Response body (json):
 
 ```
 {
@@ -148,6 +202,8 @@ Response (json):
   profile: Object, the profile.json of the user
   isEmailVerified: Boolean
   isProfileDatVerified: Boolean
+  emailVerifyNonce: String, the random verification nonce
+  profileVerifyToken: String, the profile verification token
   scopes: Array of strings, what is this user's perms?
 }
 ```
@@ -156,7 +212,7 @@ Scope: `admin:users`
 
 ### POST /v1/admin/users/:id
 
-Body (json):
+Request body (json):
 
 All fields are optional. If a field is omitted, no change is made.
 
