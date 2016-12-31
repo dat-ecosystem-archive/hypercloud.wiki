@@ -31,6 +31,7 @@ Schema:
 {
   username: String, the chosen username
   profileUrl: String, the url of the profile dat
+  createdAt: Number, the timestamp of creation time
   
   isEmailVerified: Boolean
   isProfileDatVerified: Boolean
