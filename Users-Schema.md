@@ -6,7 +6,7 @@
    - `township-auth-indexes`: Map of `email => Auth object`.
    - `township-token`: Stores invalidated tokens.
    - `account`: Map of `key => Account object`.
-     - `indexes`: Index of `username => key`, `profileUrl => key`.
+   - `account-indexes`: Index of `username => key`, `profileUrl => key`.
 
 ## Auth object
 
