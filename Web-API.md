@@ -28,6 +28,8 @@ POST /v1/admin/users/:id/suspend - suspend a user account
 POST /v1/admin/users/:id/unsuspend - unsuspend a user account
 ```
 
+## User APIs
+
 ### GET /v1/account
 
 Responds with the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object).
@@ -36,7 +38,9 @@ Responds with the authenticated user's [settings object](https://github.com/joeh
 
 Updates the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object)
 
-Body: (all fields optional)
+Body:
+
+All fields are optional. If a field is omitted, no change is made.
 
 ```
 {
@@ -44,3 +48,19 @@ Body: (all fields optional)
   profileUrl: String, the url of the profile dat
 }
 ```
+
+## Admin APIs
+
+### POST /v1/admin/users/:id
+
+Body:
+
+All fields are optional. If a field is omitted, no change is made.
+
+ - `admin`: object, admin settings
+   - `scopes` - array of strings, what is this user's perms?
+ - `user`: object, user settings
+   - `username` - the user's name
+   - `profileUrl` - url of the user's profile dat
+
+Requires scope: `admin:users`
