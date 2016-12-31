@@ -7,8 +7,8 @@ User APIs
 POST /v1/register
 POST /v1/login
 POST /v1/logout
-GET  /v1/me - get my info & settings
-POST /v1/me - update my settings
+GET  /v1/account - get my info & settings
+POST /v1/account - update my settings
 
 Admin APIs
 POST /v1/admin/dats/add - add a dat to hypercloud
