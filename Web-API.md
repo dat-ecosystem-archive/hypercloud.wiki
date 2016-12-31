@@ -1,4 +1,4 @@
-Pages
+Cloud APIs
 
 ```
 GET / - front page
@@ -28,17 +28,38 @@ POST /v1/admin/users/:id/suspend - suspend a user account
 POST /v1/admin/users/:id/unsuspend - unsuspend a user account
 ```
 
+## Cloud APIs
+
+### /
+
+Home page.
+
+Response (html): todo
+
+### /:username
+
+### /:username/:datname
+
 ## User APIs
 
 ### GET /v1/account
 
 Responds with the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object).
 
+Response (json):
+
+```
+{
+  username: String, the chosen username,
+  profileUrl: String, the url of the profile dat
+}
+```
+
 ### POST /v1/account
 
 Updates the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object)
 
-Body:
+Body (json):
 
 All fields are optional. If a field is omitted, no change is made.
 
@@ -63,7 +84,7 @@ Scope: `admin:users`
 
 ### GET /v1/admin/users/:id
 
-Returns:
+Response (json):
 
 ```
 {
@@ -81,7 +102,7 @@ Scope: `admin:users`
 
 ### POST /v1/admin/users/:id
 
-Body:
+Body (json):
 
 All fields are optional. If a field is omitted, no change is made.
 
