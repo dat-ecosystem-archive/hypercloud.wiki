@@ -27,3 +27,16 @@ POST /v1/admin/users/:id - update user settings
 POST /v1/admin/users/:id/suspend - suspend a user account
 POST /v1/admin/users/:id/unsuspend - unsuspend a user account
 ```
+
+### POST /v1/account
+
+Updates the authenticated user's [settings object](https://github.com/joehand/hypercloud/wiki/Users-Schema#settings-object)
+
+Body: (all fields optional)
+
+```
+{
+  username: String, the chosen username,
+  profileUrl: String, the url of the profile dat
+}
+```
