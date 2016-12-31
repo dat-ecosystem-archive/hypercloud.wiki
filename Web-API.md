@@ -88,7 +88,8 @@ Response (json):
 
 ```
 {
-  username: String, the chosen username,
+  email: String, the user's email address
+  username: String, the chosen username
   profileUrl: String, the url of the profile dat
 }
 ```
@@ -118,6 +119,20 @@ Query params:
 
  - `?sort=`. Values: `createdBy` `email`
 
+Response (json):
+
+```
+{
+  users: [{   
+    user: {
+      email: String, the user's email address
+      username: String, the chosen username
+      profileUrl: String, the url of the profile dat
+    }
+  }, ...]
+}
+```
+
 Scope: `admin:users`
 
 ### GET /v1/admin/users/:id
@@ -130,8 +145,10 @@ Response (json):
     scopes: Array of strings, what is this user's perms?
   },
   user: {
-    username: String, the chosen username,
+    email: String, the user's email address
+    username: String, the chosen username
     profileUrl: String, the url of the profile dat
+    profile: Object, the profile.json of the user
   }
 }
 ```
@@ -150,7 +167,8 @@ All fields are optional. If a field is omitted, no change is made.
     scopes: Array of strings, what is this user's perms?
   },
   user: {
-    username: String, the chosen username,
+    email: String, the user's email address
+    username: String, the chosen username
     profileUrl: String, the url of the profile dat
   }
 }
