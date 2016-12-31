@@ -30,15 +30,39 @@ POST /v1/admin/users/:id/unsuspend - unsuspend a user account
 
 ## Main APIs
 
-### / (home)
+### GET /
 
 Home page.
 
-Response (html): todo
+Response (html): TODO
 
-### /:username
+### GET /:username
 
-### /:username/:datname
+Lookup username -> profile.
+
+Response (json):
+
+```
+{
+  username: String, from user's settings object
+  profileUrl: String, the url of the profile-dat
+  profile: Object, the profile.json of the user
+}
+```
+
+Response (html): TODO
+
+Response (json) when `?view=dats`:
+
+```
+{
+  dats: Object, list of the user's dats (name =>url)
+}
+```
+
+Response (html) when `?view=dats`: TODO
+
+### GET /:username/:datname
 
 ## User APIs
 
