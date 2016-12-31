@@ -123,12 +123,11 @@ Response (json):
 
 ```
 {
-  users: [{   
-    user: {
-      email: String, the user's email address
-      username: String, the chosen username
-      profileUrl: String, the url of the profile dat
-    }
+  users: [{
+    email: String, the user's email address
+    username: String, the chosen username
+    profileUrl: String, the url of the profile dat
+    scopes: Array of strings, what is this user's perms?
   }, ...]
 }
 ```
@@ -141,15 +140,11 @@ Response (json):
 
 ```
 {
-  admin: {
-    scopes: Array of strings, what is this user's perms?
-  },
-  user: {
-    email: String, the user's email address
-    username: String, the chosen username
-    profileUrl: String, the url of the profile dat
-    profile: Object, the profile.json of the user
-  }
+  email: String, the user's email address
+  username: String, the chosen username
+  profileUrl: String, the url of the profile dat
+  profile: Object, the profile.json of the user
+  scopes: Array of strings, what is this user's perms?
 }
 ```
 
@@ -163,14 +158,10 @@ All fields are optional. If a field is omitted, no change is made.
 
 ```
 {
-  admin: {
-    scopes: Array of strings, what is this user's perms?
-  },
-  user: {
-    email: String, the user's email address
-    username: String, the chosen username
-    profileUrl: String, the url of the profile dat
-  }
+  email: String, the user's email address
+  username: String, the chosen username
+  profileUrl: String, the url of the profile dat
+  scopes: Array of strings, what is this user's perms?
 }
 ```
 
