@@ -2,7 +2,7 @@ Jobs are behaviors that either get triggered by a message, or auto-scheduled by 
 
 ## Manager API
 
-The manager is a souped-up event broker. When it comes time to scale horizontally, it will be internally rewritten to use RabbitMQ.
+The manager is an event broker. When it comes time to scale horizontally, it will be internally rewritten to use RabbitMQ.
 
 ```js
 jobs.queue(name[, data])          // add a one-time job
