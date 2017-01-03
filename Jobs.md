@@ -44,7 +44,7 @@ scheduler.remove(scheduleId)      // remove a scheduled job
 
 Example of scheduling jobs:
 
-```
+```js
 // should be run during app startup
 scheduler.add('clean-unverified-users', '0 0 0 * * *')  // run at midnight every day
 ```
