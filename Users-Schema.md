@@ -1,36 +1,23 @@
 ## Layout
 
  - `main`
-   - `township-access`: Stores the users' access scopes (rights)
-   - `township-auth`: Map of `key => Auth object`.
-   - `township-auth-indexes`: Map of `email => Auth object`.
-   - `township-token`: Stores invalidated tokens.
-   - `account`: Map of `key => Account object`.
-   - `account-indexes`: Index of `username => key`, `profileUrl => key`.
-
-## Auth object
-
-Schema:
-
-```
-{
-  key: String, uuid
-  basic: {
-    email: String
-    hash: String, hashed password
-    salt: String, salt used on hashed password
-  }
-}
-```
+   - `accounts`: Map of `key => Account object`.
+     - `indexes`: Index of `username => key`, `email => key`, `profileUrl => key`.
 
 ## Account object
 
 Schema:
 
 ```
+key: String, uuid
 {
   username: String, the chosen username
+  hash: String, hashed password
+  salt: String, salt used on hashed password
+
+  email: String
   profileUrl: String, the url of the profile dat
+  scopes: Array(String),
   createdAt: Number, the timestamp of creation time
   
   isEmailVerified: Boolean
