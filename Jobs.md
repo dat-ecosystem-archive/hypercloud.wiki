@@ -1,4 +1,4 @@
-Jobs are behaviors that either get triggered by a message, or auto-scheduled by a timer.
+Jobs are behaviors that either get triggered by a message, or auto-triggered by the scheduler.
 
 ## Manager API
 
@@ -6,21 +6,17 @@ The manager is an event broker. When it comes time to scale horizontally, it wil
 
 ```js
 jobs.queue(name[, data])          // add a one-time job
-jobs.schedule(name, when[, data]) // schedule a recurring job (cron syntax)
 jobs.addHandler(name, job => ...) // add a handler for the job
 jobs.removeHandler(handlerId)     // remove a handler
 jobs.markDone(job)                // remove the job from the queue
+jobs.requeue(job)                 // re-add the job to the queue
 ```
 
 Example of setting up jobs:
 
 ```js
-// onetime job:
 jobs.queue('verify-profile-dat', { userId: '...', url: '...' })
-
-// recurring job: (should be run during app startup)
-jobs.schedule('clean-unverified-users', '0 0 0 * * *')  // run at midnight every day
-jobs.schedule('clean-unverified-users', '0 0 12 * * *') // also run at noon every day
+jobs.queue('clean-unverified-users')
 ```
 
 Example of handling jobs:
@@ -36,12 +32,28 @@ jobs.addHandler('verify-profile-dat', job => {
 })
 ```
 
+## Scheduler API
+
+The scheduler adds cron-style timers/intervals to queue jobs at certain times.
+
+```js
+scheduler.add(name, when[, data]) // schedule a job (cron syntax)
+scheduler.list([name])            // list active jobs
+scheduler.remove(scheduleId)      // remove a scheduled job
+```
+
+Example of scheduling jobs:
+
+```
+// should be run during app startup
+scheduler.add('clean-unverified-users', '0 0 0 * * *')  // run at midnight every day
+```
+
 ## Jobs
 
 ### Verify Profile Dat
 
  - Name: `verify-profile-dat'
- - Runs: on request
  - Task: Read the proof file in the profile, verify the proof, and update the user record.
  - Data:
    - `userId`: ID of the account that is attached to the profile
@@ -53,5 +65,4 @@ jobs.addHandler('verify-profile-dat', job => {
 ### Unverified User Cleanup
 
  - Name: `clean-unverified-users`
- - Runs: daily
  - Task: Deletes any user records older than a day with `isEmailVerified==false`
