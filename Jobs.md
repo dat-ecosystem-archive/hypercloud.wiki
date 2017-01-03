@@ -1,4 +1,4 @@
-Jobs are behaviors that either get triggered by a message, or auto-scheduled by a timer. The manager provides an interface for adding, removing, starting, and completing jobs. It is up to executors to watch the jobs queue, start jobs, and then complete them.
+Jobs are behaviors that either get triggered by a message, or auto-scheduled by a timer.
 
 ## Manager API
 
