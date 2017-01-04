@@ -55,8 +55,7 @@ Server generates the `profileVerifyToken` (a non-expiring JWT) with the followin
 
 ```
 {
-  email: String, email used to register
-  username: String, username used to register
+  id: String, id of the user
   profileURL: String, the URL of the profile dat
 }
 ```
