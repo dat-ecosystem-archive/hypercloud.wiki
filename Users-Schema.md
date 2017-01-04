@@ -1,16 +1,16 @@
 ## Layout
 
  - `main`
-   - `accounts`: Map of `key => Account object`.
-     - `indexes`: Index of `username => key`, `email => key`, `profileUrl => key`.
+   - `accounts`: Map of `id => Account object`.
+     - `indexes`: Index of `username => id`, `email => id`, `profileUrl => id`.
 
 ## Account object
 
 Schema:
 
 ```
-key: String, uuid
 {
+  id: String, the assigned uuid
   username: String, the chosen username
   passwordHash: String, hashed password
   passwordSalt: String, salt used on hashed password
