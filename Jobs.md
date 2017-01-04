@@ -6,10 +6,10 @@ The jobs manager is an event broker. When it comes time to scale horizontally, i
 
 ```js
 jobs.queue(name[, data])          // add a one-time job
+jobs.requeue(job)                 // remove, then re-add the job to the queue
+jobs.markDone(job)                // remove the job from the queue
 jobs.addHandler(name, job => ...) // add a handler for the job
 jobs.removeHandler(handlerId)     // remove a handler
-jobs.markDone(job)                // remove the job from the queue
-jobs.requeue(job)                 // re-add the job to the queue
 ```
 
 Example of setting up jobs:
