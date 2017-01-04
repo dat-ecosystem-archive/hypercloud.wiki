@@ -46,7 +46,7 @@ Response (json):
 ```
 {
   username: String, from user's account object
-  profileUrl: String, the url of the profile-dat
+  profileURL: String, the url of the profile-dat
   profile: Object, the profile.json of the user
 }
 ```
@@ -133,7 +133,7 @@ Response body (json):
 {
   email: String, the user's email address
   username: String, the chosen username
-  profileUrl: String, the url of the profile dat
+  profileURL: String, the url of the profile dat
   profileVerifyToken: String, the profile verification token
 }
 ```
@@ -151,11 +151,11 @@ All fields are optional. If a field is omitted, no change is made.
 ```
 {
   username: String, the chosen username,
-  profileUrl: String, the url of the profile dat
+  profileURL: String, the url of the profile dat
 }
 ```
 
-Response body (json) if a new `profileUrl` is specified:
+Response body (json) if a new `profileURL` is specified:
 
 ```
 {
@@ -181,7 +181,7 @@ Response body (json):
   users: [{
     email: String, the user's email address
     username: String, the chosen username
-    profileUrl: String, the url of the profile dat
+    profileURL: String, the url of the profile dat
     isEmailVerified: Boolean
     isProfileDatVerified: Boolean
     scopes: Array of strings, what is this user's perms?
@@ -199,7 +199,7 @@ Response body (json):
 {
   email: String, the user's email address
   username: String, the chosen username
-  profileUrl: String, the url of the profile dat
+  profileURL: String, the url of the profile dat
   profile: Object, the profile.json of the user
   isEmailVerified: Boolean
   isProfileDatVerified: Boolean
@@ -221,7 +221,7 @@ All fields are optional. If a field is omitted, no change is made.
 {
   email: String, the user's email address
   username: String, the chosen username
-  profileUrl: String, the url of the profile dat
+  profileURL: String, the url of the profile dat
   scopes: Array of strings, what is this user's perms?
 }
 ```
