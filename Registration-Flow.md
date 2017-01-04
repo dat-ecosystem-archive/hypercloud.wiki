@@ -51,7 +51,7 @@ User POSTS `/v1/account` with JWT and body:
 }
 ```
 
-Server generates the `profileVerifyToken` (a non-expiring signed JWT) with the following content:
+Server generates the `profileVerifyToken` (a non-expiring JWT) with the following content:
 
 ```
 {
