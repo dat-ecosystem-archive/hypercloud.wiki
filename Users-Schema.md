@@ -16,7 +16,7 @@ key: String, uuid
   passwordSalt: String, salt used on hashed password
 
   email: String
-  profileUrl: String, the url of the profile dat
+  profileURL: String, the url of the profile dat
   scopes: Array(String),
   createdAt: Number, the timestamp of creation time
   
