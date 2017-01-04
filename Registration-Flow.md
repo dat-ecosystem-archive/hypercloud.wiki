@@ -12,7 +12,7 @@ User POSTS to `/v1/register` with body:
 
 Server creates a new account for the user. A random 32-byte email-verification nonce is created. The user record indicates:
 
-profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
 ----------|------|---------------|-----------------|----------------|------------------
 null|none|false|false|XXX|null
 
@@ -33,7 +33,7 @@ User POSTS `/v1/verify` with body:
 
 Server updates user record to indicate:
 
-profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
 ----------|------|---------------|-----------------|----------------|------------------
 null|user|true|false|null|null
 
@@ -47,7 +47,7 @@ User POSTS `/v1/account` with JWT and body:
 
 ```
 {
-  profileUrl: String, the URL of the profile dat
+  profileURL: String, the URL of the profile dat
 }
 ```
 
@@ -57,13 +57,13 @@ Server generates the `profileVerifyToken` (a non-expiring signed JWT) with the f
 {
   email: String, email used to register
   username: String, username used to register
-  profileUrl: String, the URL of the profile dat
+  profileURL: String, the URL of the profile dat
 }
 ```
 
 Server updates user record to indicate:
 
-profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
 ----------|------|---------------|-----------------|----------------|------------------
 XXX|user|true|false|null|XXX
 
@@ -84,6 +84,6 @@ User GETS `/v1/account` periodically to watch for successful sync (indicated by 
 
 Server receives proof-file in the profile dat and updates user record to indicate:
 
-profileUrl|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
+profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
 ----------|------|---------------|-----------------|----------------|------------------
 XXX|user|true|true|null|null
