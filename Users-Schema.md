@@ -12,8 +12,8 @@ Schema:
 key: String, uuid
 {
   username: String, the chosen username
-  hash: String, hashed password
-  salt: String, salt used on hashed password
+  passwordHash: String, hashed password
+  passwordSalt: String, salt used on hashed password
 
   email: String
   profileUrl: String, the url of the profile dat
