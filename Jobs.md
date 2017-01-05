@@ -62,6 +62,11 @@ scheduler.add('clean-unverified-users', '0 0 0 * * *')  // run at midnight every
    - User account should have its email verified
    - Profile-dat and the proof-file should be locally available
 
+### Dead Archive Cleanup
+
+ - Name: `clean-dead-archives`
+ - Task: Deletes any archives referenced in [`dead-archives`](https://github.com/joehand/hypercloud/wiki/Archives-Schema#layout) (no hosting users).
+
 ### Unverified User Cleanup
 
  - Name: `clean-unverified-users`
