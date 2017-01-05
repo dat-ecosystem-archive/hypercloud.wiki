@@ -17,7 +17,8 @@ Schema:
 
   email: String
   profileURL: String, the url of the profile dat
-  scopes: Array(String),
+  archives: Array(String), the keys of the user's uploaded archives
+  scopes: Array(String), the user's access scopes
   updatedAt: Number, the timestamp of the last update
   createdAt: Number, the timestamp of creation time
   
