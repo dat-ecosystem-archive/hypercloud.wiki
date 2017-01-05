@@ -116,7 +116,7 @@ Request body (json). All fields required:
 
 ```
 {
-  email: String, email used to register
+  username: String, username of the account
   nonce: String, verification nonce
 }
 ```
