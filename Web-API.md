@@ -6,6 +6,14 @@ GET /:username - get a user's profile
 GET /:username/:datname - get info about a user's dat
 ```
 
+Archive APIs
+
+```
+GET /:archiveKey
+POST /v1/dats/add
+POST /v1/dats/remove
+```
+
 User APIs
 
 ```
@@ -20,8 +28,6 @@ POST /v1/account - update my settings
 Admin APIs
 
 ```
-POST /v1/admin/dats/add - add a dat to hypercloud
-POST /v1/admin/dats/remove - remove a dat from hypercloud
 GET  /v1/admin/users - query users
 GET  /v1/admin/users/:id - get user info & settings
 POST /v1/admin/users/:id - update user settings
@@ -78,6 +84,44 @@ Response (json):
 ```
 
 Response (html): TODO
+
+## Archive APIs
+
+### GET /:archiveKey
+
+Response (json) when `?view=status`:
+
+```
+{
+  progress: Number, a percentage (from 0 to 1) of upload progress
+}
+```
+
+### POST /v1/dats/add
+
+Request body (json). Can supply `key` or `url`:
+
+```
+{
+  key: String
+  url: String
+}
+```
+
+Adds the user to the archive's `hostingUsers`.
+
+### POST /v1/dats/remove
+
+Request body (json). Can supply `key` or `url`:
+
+```
+{
+  key: String
+  url: String
+}
+```
+
+Removes the user from the archive's `hostingUsers`.
 
 ## User APIs
 
