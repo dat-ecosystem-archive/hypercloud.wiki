@@ -2,9 +2,9 @@ Locks are used internally to create regions of async code that will only be ente
 
 Take care to coordinate the locks across the codebase. Some lock identifiers need to be reused in multiple code regions. Be careful not to use an identifier twice in a row, without first releasing, since that will stall the request.
 
-### Usage
+## Usage
 
-```
+```js
 var lock = require('./lock')
 
 async function foo () {
