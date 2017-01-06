@@ -52,8 +52,7 @@ Response (json):
 ```
 {
   username: String, from user's account object
-  profileURL: String, the url of the profile-dat
-  profile: Object, the profile.json of the user
+  createdAt: Number, the timestamp of creation time
 }
 ```
 
