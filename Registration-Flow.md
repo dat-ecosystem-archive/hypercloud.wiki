@@ -12,9 +12,9 @@ User POSTS to `/v1/register` with body:
 
 Server creates a new account for the user. A random 32-byte email-verification nonce is created. The user record indicates:
 
-profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
-----------|------|---------------|-----------------|----------------|------------------
-null|none|false|false|XXX|null
+scopes|isEmailVerified|emailVerifyNonce
+------|---------------|----------------
+none|false|XXX
 
 Server sends an email to the user with the `emailVerifyNonce`. 
 
@@ -33,56 +33,8 @@ User POSTS `/v1/verify` with body:
 
 Server updates user record to indicate:
 
-profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
-----------|------|---------------|-----------------|----------------|------------------
-null|user|true|false|null|null
+scopes|isEmailVerified|emailVerifyNonce
+------|---------------|----------------
+user|true|null
 
 Sever generates session JWT and responds 200 with auth=token.
-
-## Step 3. Profile (POST /v1/account)
-
-User creates/selects a profile dat.
-
-User POSTS `/v1/account` with JWT and body:
-
-```
-{
-  profileURL: String, the URL of the profile dat
-}
-```
-
-Server generates the `profileVerifyToken` (a non-expiring JWT) with the following content:
-
-```
-{
-  id: String, id of the user
-  profileURL: String, the URL of the profile dat
-}
-```
-
-Server updates user record to indicate:
-
-profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
-----------|------|---------------|-----------------|----------------|------------------
-XXX|user|true|false|null|XXX
-
-Server adds the profile dat to its swarm.
-
-Server responds 200 with the body:
-
-```
-{
-  profileVerifyToken: String, the encoded token
-  hostname: String, the hostname of this service
-}
-```
-
-User writes the `profileVerifyToken` to the `/proofs/:hostname` file of their profile dat.
-
-User GETS `/v1/account` periodically to watch for successful sync (indicated by `isProfileVerified==true`).
-
-Server receives proof-file in the profile dat and updates user record to indicate:
-
-profileURL|scopes|isEmailVerified|isProfileVerified|emailVerifyNonce|profileVerifyToken
-----------|------|---------------|-----------------|----------------|------------------
-XXX|user|true|true|null|null
