@@ -185,14 +185,10 @@ Response body (json):
 {
   email: String, the user's email address
   username: String, the chosen username
-  profileURL: String, the url of the profile dat
-  profileVerifyToken: String, the profile verification token
 }
 ```
 
 ### POST /v1/account
-
-[Step 3 of the registration flow.](https://github.com/joehand/hypercloud/wiki/Registration-Flow#step-3-profile-post-v1account)
 
 Updates the authenticated user's [account object](https://github.com/joehand/hypercloud/wiki/Users-Schema#account-object)
 
@@ -202,17 +198,7 @@ All fields are optional. If a field is omitted, no change is made.
 
 ```
 {
-  username: String, the chosen username,
-  profileURL: String, the url of the profile dat
-}
-```
-
-Response body (json) if a new `profileURL` is specified:
-
-```
-{
-  profileVerifyToken: String, the encoded token
-  hostname: String, the hostname of this service
+  username: String, the chosen username
 }
 ```
 
@@ -233,10 +219,10 @@ Response body (json):
   users: [{
     email: String, the user's email address
     username: String, the chosen username
-    profileURL: String, the url of the profile dat
     isEmailVerified: Boolean
-    isProfileDatVerified: Boolean
     scopes: Array of strings, what is this user's perms?
+    updatedAt: Number, the timestamp of the last update
+    createdAt: Number, the timestamp of creation time
   }, ...]
 }
 ```
@@ -251,13 +237,11 @@ Response body (json):
 {
   email: String, the user's email address
   username: String, the chosen username
-  profileURL: String, the url of the profile dat
-  profile: Object, the profile.json of the user
   isEmailVerified: Boolean
-  isProfileDatVerified: Boolean
   emailVerifyNonce: String, the random verification nonce
-  profileVerifyToken: String, the profile verification token
   scopes: Array of strings, what is this user's perms?
+  updatedAt: Number, the timestamp of the last update
+  createdAt: Number, the timestamp of creation time
 }
 ```
 
@@ -273,7 +257,6 @@ All fields are optional. If a field is omitted, no change is made.
 {
   email: String, the user's email address
   username: String, the chosen username
-  profileURL: String, the url of the profile dat
   scopes: Array of strings, what is this user's perms?
 }
 ```
