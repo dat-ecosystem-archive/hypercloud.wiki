@@ -116,7 +116,7 @@ Request body (json). Can supply `key` or `url`:
 }
 ```
 
-Adds the user to the archive's `hostingUsers`.
+Adds the archive to the user's account. If the archive already exists, the request will update the settings (eg the name).
 
 ### POST /v1/dats/remove
 
@@ -129,7 +129,7 @@ Request body (json). Can supply `key` or `url`:
 }
 ```
 
-Removes the user from the archive's `hostingUsers`.
+Removes the archive from the user's account. If no users are hosting the archive anymore, the archive will be deleted.
 
 ## User APIs
 
