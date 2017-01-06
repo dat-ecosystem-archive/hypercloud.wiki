@@ -17,7 +17,10 @@ Schema:
 
   email: String
   profileURL: String, the url of the profile dat
-  archives: Array(String), the keys of the user's uploaded archives
+  archives: [{
+    key: String, uploaded archive's key
+    name: String, optional shortname for the archive
+  }, ..]
   scopes: Array(String), the user's access scopes
   updatedAt: Number, the timestamp of the last update
   createdAt: Number, the timestamp of creation time
