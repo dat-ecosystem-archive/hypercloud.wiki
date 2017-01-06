@@ -63,7 +63,7 @@ Response (json) when `?view=dats`:
 ```
 {
   dats: [{
-    url: String, dat url
+    key: String, dat key
     name: String, optional shortname assigned by the user
     title: String, optional title extracted from the dat's manifest file
     description: String, optional description extracted from the dat's manifest file
@@ -82,7 +82,7 @@ Response (json):
 ```
 {
   user: String, the owning user's name
-  url: String, the url of the dat
+  key: String, the key of the dat
   name: String, optional shortname assigned by the user
   title: String, optional title extracted from the dat's manifest file
   description: String, optional description extracted from the dat's manifest file
