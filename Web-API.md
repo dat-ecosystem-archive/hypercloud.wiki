@@ -63,7 +63,12 @@ Response (json) when `?view=dats`:
 
 ```
 {
-  dats: Object, list of the user's dats (name =>url)
+  dats: [{
+    url: String, dat url
+    name: String, optional shortname assigned by the user
+    title: String, optional title extracted from the dat's manifest file
+    description: String, optional description extracted from the dat's manifest file
+  }]
 }
 ```
 
@@ -71,15 +76,17 @@ Response (html) when `?view=dats`: TODO
 
 ### GET /:username/:datname
 
-Lookup archive info.
+Lookup archive info. `datname` can be the user-specified shortname, or the dat key.
 
 Response (json):
 
 ```
 {
   user: String, the owning user's name
-  dat: String, the name of the dat
   url: String, the url of the dat
+  name: String, optional shortname assigned by the user
+  title: String, optional title extracted from the dat's manifest file
+  description: String, optional description extracted from the dat's manifest file
 }
 ```
 
@@ -105,6 +112,7 @@ Request body (json). Can supply `key` or `url`:
 {
   key: String
   url: String
+  name: String, optional shortname for the dat
 }
 ```
 
