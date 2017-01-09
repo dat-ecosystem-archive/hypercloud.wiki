@@ -2,7 +2,7 @@
 
  - `main`
    - `accounts`: Map of `id => Account object`.
-     - `indexes`: Index of `username => id`, `email => id`, `profileUrl => id`.
+   - `accounts-index`: Index of `username => id`, `email => id`, `profileUrl => id`.
 
 ## Account object
 
