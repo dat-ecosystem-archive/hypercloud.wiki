@@ -7,26 +7,8 @@ Features:
  - Easy to self-deploy
  - Easy to replicate dats, users, or entire datasets between Hypercloud deployments
 
-## Developer's documentation
+## Developer
 
-If you want to contribute to Hypercloud, check the [[Roadmap]] and then read [[How to Contribute]]. We maintain detailed dev documentation, issues, and project kanbans to help you get involved.
+If you want to contribute to Hypercloud, check the [[Roadmap]] and then read [How to Contribute](https://github.com/joehand/hypercloud/blob/master/CONTRIBUTING.md). We maintain detailed dev documentation, issues, and project kanbans to help you get involved.
 
-### APIs
-
- - [[Web API]]. Complete description of all endpoints.
- - [[Registration Flow]]. Description of user-registration and verification.
-
-### Components
-
- - [[Jobs]]. Description of the job-processes.
- - [[Triggers]]. Description of the index triggers.
-
-### Schemas
-
- - [[Access Scopes]]. The different permissions available to users.
- - [[Archives Schema]]. Archive record layout and objects.
- - [[Users Schema]]. User record layout and objects.
-
-### Internal APIs
-
- - [[Locks]]
+### [Documentation](https://github.com/joehand/hypercloud/tree/master/docs)
