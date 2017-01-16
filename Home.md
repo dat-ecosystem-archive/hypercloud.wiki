@@ -1,4 +1,14 @@
-Welcome to the hypercloud wiki!
+Hypercloud is an in-development server for dats. It provides a "Public Peer" service by joining the P2P swarm and sharing dats on users' behalf.
+
+Features:
+
+ - Simple Dat uploading and hosting
+ - Configurable user management (whitelisted registration, usage limits, upgradeable accounts, and more)
+ - Easy to self-deploy (no external services required)
+
+## Developer's documentation
+
+If you want to contribute to Hypercloud, check the [[Roadmap]] and then read [[How to Contribute]]. We maintain detailed dev documentation, issues, and project kanbans to help you get involved.
 
 ### APIs
 
