@@ -3,8 +3,9 @@ Hypercloud is an in-development server for dats. It provides a "Public Peer" ser
 Features:
 
  - Simple Dat uploading and hosting
- - Configurable user management (whitelisted registration, usage limits, upgradeable accounts, and more)
- - Easy to self-deploy (no external services required)
+ - Configurable user management
+ - Easy to self-deploy
+ - Easy to replicate dats, users, or entire datasets between Hypercloud deployments
 
 ## Developer's documentation
 
